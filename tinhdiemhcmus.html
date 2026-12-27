@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tính điểm xét tuyển HCMUS 2026</title>
+<meta name="claude:search" content="Công cụ tính điểm xét tuyển phương thức 2 năm 2026 của Trường ĐH Khoa học tự nhiên, ĐHQG-HCM. Nhập điểm học bạ, thi THPT hoặc ĐGNL, điểm cộng, ưu tiên để xem điểm thang 30 và 100.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--ink:#101522;--mut:#5b6475;--line:#e1e4ea;--soft:#f3f4f7;--blue:#1d4ed8;--tint:#eaf0ff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f131c;--card:#181e2b;--ink:#eef1f8;--mut:#9aa4b8;--line:#2c3446;--soft:#212838;--blue:#8fb0ff;--tint:#222d4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+nav{background:var(--card);border-bottom:1px solid var(--line)}nav div,.hero,main,footer{max-width:1100px;margin:auto;padding:14px 20px}
+nav div,.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:32px;font-weight:800;margin:0;line-height:1.25}p{margin:6px 0;color:var(--mut)}a{color:var(--blue)}
+.btn{font:inherit;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
+.hero{border-bottom:1px solid var(--line);padding-bottom:20px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding-top:24px}
+section,aside{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:20px}
+h2{font-size:18px;margin:0;padding:18px 24px;border-bottom:1px solid var(--line)}.in{padding:20px 24px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:12px}
+input,select{display:block;width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:4px}
+input:focus,select:focus,.btn:focus-visible{outline:2px solid var(--blue)}
+.tb{border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;text-align:center}th{background:var(--soft);color:var(--mut);padding:10px;font-size:13px}td{padding:8px 6px;border-top:1px solid var(--line)}td input{min-width:62px;text-align:center;margin:0}td:first-child,th:first-child{text-align:left;padding-left:14px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+aside{position:sticky;top:16px}.top{background:var(--tint);padding:22px 24px}#big{font-size:60px;font-weight:800;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0}dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right}
+footer{color:var(--mut);font-size:13px}#bar{display:none}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr);padding:16px 12px 70px}aside{position:static}h1{font-size:25px}.in,h2{padding-left:14px;padding-right:14px}#bar{display:block;position:fixed;left:0;right:0;bottom:0;background:var(--blue);color:var(--card);text-align:center;font-weight:600;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}}
+</style></head><body>
+<nav><div><b>Tính điểm xét tuyển</b><button class="btn" id="theme" type="button">Sáng / Tối</button></div></nav>
+<div class="hero"><div><h1>Đại học Khoa học Tự nhiên, ĐHQG-HCM</h1><p>Phương thức 2 năm 2026. Lấy mức cao hơn giữa (THPT + học bạ) và (ĐGNL + học bạ).</p></div>
+<span><button class="btn" id="reset" type="button">Làm mới</button> <a class="btn" target="_blank" href="https://tuyensinh.hcmus.edu.vn/2026-thong-bao-ve-phuong-thuc-xet-tuyen-2/">Đề án 2026</a></span></div>
+<main><div>
+<section><h2>1. Ngành và tổ hợp</h2><div class="in"><label>Ngành<select id="m"></select></label><label>Tổ hợp đang nhập<select id="th"></select></label><p id="note"></p></div></section>
+<section><h2>2. Điểm học bạ</h2><div class="in"><div class="tb"><table><thead><tr><th>Môn</th><th>Lớp 10</th><th>Lớp 11</th><th>Lớp 12</th><th>TB</th></tr></thead><tbody id="hbt"></tbody></table></div>
+<label>Tổng học bạ (thang 30): tự tính từ bảng, hoặc nhập thẳng<input id="hb" type="number" min="0" max="30" step="0.01"></label></div></section>
+<section><h2>3. Điểm thi</h2><div class="in"><div class="g" id="thpt"></div>
+<label>Chứng chỉ tiếng Anh<select id="cc"><option value="">Không có</option></select></label>
+<label>Điểm ĐGNL (thang 1200)<input id="x" type="number" min="0" max="1200"></label><p id="qd"></p></div></section>
+<section><h2>4. Điểm cộng và ưu tiên</h2><div class="in"><label>Thành tích cao nhất<select id="c"><option value="0">Không có</option></select></label>
+<div class="g"><label>Khu vực<select id="kv"><option value="0">KV3</option><option value=".25">KV2</option><option value=".5">KV2-NT</option><option value=".75">KV1</option></select></label>
+<label>Đối tượng<select id="dt"><option value="0">Không</option><option value="2">UT1 (01–04)</option><option value="1">UT2 (05–07)</option></select></label>
+<label>Điểm chuẩn muốn so (thang 100)<input id="dc" type="number" min="0" max="100" step="0.01"></label></div></div></section>
+</div>
+<aside aria-live="polite"><div class="top"><b>Điểm xét tuyển (thang 100)</b><div id="big">–</div><p id="msg"></p></div><div class="in"><dl id="out"></dl></div></aside></main>
+<footer>Công cụ tham khảo, không phải trang chính thức của Trường ĐH Khoa học tự nhiên. Kết quả chính thức theo thông báo của trường.</footer><div id="bar"></div>
+<script>
+const N={T:"Toán",L:"Vật lý",H:"Hóa học",S:"Sinh học",V:"Ngữ văn",A:"Tiếng Anh",U:"Lịch sử",D:"Địa lý",I:"Tin học",C:"Công nghệ công nghiệp",G:"Công nghệ nông nghiệp"};
+const K={sh:"LS HS VS AS CS GS",vl:"LH LA LS LU LV LI",ho:"LH HS HV HA HC HG",vm:"LH LA HS LV HV HA",dc:"LH UD LV VD VA DA",hd:"LH LA LS LD LV LI",mt:"LH SH HA SA HI SI",to:"LH LA HS SA VA LI",it:"LH LA SA HA LI IA",dt:"LH LA LS AS LI AI",kd:"LH LV HV VD VA DA",gd:"LH LA HS LV VA HA"};
+const M=`sh Sinh học|sh Sinh học (tăng cường tiếng Anh)|sh Công nghệ Sinh học|sh Công nghệ Sinh học (TCTA)|vl Vật lý học (TCTA)|vl Nhóm Vật lý học, CN Vật lý điện tử và tin học|vl CN Vật lý điện tử và tin học (TCTA)|vl Công nghệ bán dẫn|ho Hóa học|ho Hóa học (TCTA)|vm Khoa học Vật liệu|vm Khoa học Vật liệu (TCTA)|dc Nhóm Địa chất học, Kinh tế đất đai|hd Hải dương học|hd Hải dương học (TCTA)|mt Khoa học Môi trường|mt Khoa học Môi trường (TCTA)|to Nhóm Toán học, Toán ứng dụng, Toán tin|to Toán ứng dụng (TCTA)|to Toán tin (TCTA)|to Nhóm Khoa học dữ liệu, Thống kê|to Khoa học dữ liệu (TCTA)|it Khoa học máy tính (Tiên tiến)|it Trí tuệ nhân tạo|it Công nghệ thông tin (TCTA)|it Nhóm Máy tính và Công nghệ thông tin|ho CN kỹ thuật Hóa học (TCTA)|vm Công nghệ Vật liệu|vm Công nghệ Vật liệu (TCTA)|mt CN Kỹ thuật Môi trường|dt Kỹ thuật điện tử – viễn thông|dt Thiết kế vi mạch|dt Kỹ thuật điện tử – viễn thông (TCTA)|vl Kỹ thuật hạt nhân|vl Vật lý y khoa|vl Vật lý y khoa (TCTA)|kd Kỹ thuật địa chất|mt Quản lý tài nguyên và môi trường|gd Công nghệ giáo dục`.split("|").map(s=>[s.slice(0,2),s.slice(3)]);
+const $=id=>document.getElementById(id),v={},f=n=>n.toFixed(2).replace(".",",");
+const num=s=>s===""||s==null?null:+s;
+const D="1139 1108 995 967 948 932 918 905 894 883 873 863 855 847 839 831 824 816 809 802 795 789 783 777 771 766 760 755 750 745 740 735 730 725 721 716 712 707 703 699 694 690 686 682 678 674 671 667 663 659 655 651 648 644 641 637 633 629 626 622 618 615 611 608 604 600 597 593 589 586 582 578 574 570 566 562 558 554 550 545 541 536 532 527 522 517 512 506 501 495 489 483 476 469 461 453 443 431 417 399 370".split(" ").map(Number);
+const P="30 29.75 27.25 26.7 26.25 25.85 25.6 25.5 25.25 25 24.95 24.75 24.6 24.45 24.25 24.2 24 23.95 23.75 23.7 23.5 23.45 23.35 23.25 23.2 23 22.95 22.75 22.7 22.6 22.5 22.45 22.25 22.2 22 21.95 21.85 21.75 21.7 21.5 21.45 21.3 21.2 21.1 21 20.95 20.75 20.7 20.5 20.45 20.3 20.2 20.05 19.95 19.85 19.75 19.6 19.5 19.35 19.25 19.15 19 18.95 18.75 18.7 18.5 18.45 18.25 18.1 18 17.85 17.75 17.6 17.45 17.3 17.15 17 16.85 16.7 16.55 16.4 16.2 16.05 15.9 15.75 15.55 15.4 15.2 15 14.8 14.55 14.35 14.1 13.85 13.6 13.3 13 12.6 12.2 11.6 10.85".split(" ").map(Number);
+function quy(x){if(x===null||x<D[D.length-1]||x>1200)return null;if(x>=D[0])return 30;const i=D.findIndex(d=>x>=d);return P[i]+(P[i-1]-P[i])*(x-D[i])/(D[i-1]-D[i])}
+[["8.0–9.0 · TOEFL 110–120 (5.5–6)",10],["7.5 · TOEFL 107–109",9.75],["7.0 · TOEFL 96–106 (5)",9.5],["6.5 · TOEFL 79–95 (4.5)",9],["6.0 · TOEFL 60–78 (4)",8.5],["5.5 · TOEFL 46–59 (3.5)",8],["5.0 · TOEFL 35–45 (2.5–3)",7.5],["4.5 · TOEFL 32–34 (2)",7]].forEach(([a,n])=>$("cc").add(new Option("IELTS "+a+" → "+n,n)));
+[["HSG quốc gia/quốc tế: Nhất, Nhì, Ba",1.5],["Khoa học kỹ thuật quốc gia: Nhất, Nhì, Ba",1.5],["ICPC THPT quốc gia/quốc tế: Vô địch, Nhất, Nhì",1.5],["HSG quốc gia/quốc tế: Khuyến khích",1],["Khoa học kỹ thuật quốc gia: giải Tư",1],["ICPC THPT: Ba, Khuyến khích",1],["HSG tỉnh/TP: Nhất, Nhì",.75],["Khoa học kỹ thuật tỉnh/TP: Nhất, Nhì",.75],["Olympic 30/4: Vàng, Bạc",.75],["HSG tỉnh/TP: Ba",.5],["Khoa học kỹ thuật tỉnh/TP: Ba",.5],["Olympic 30/4: Đồng",.5],["TN 2026, 3 năm trường chuyên trong DS 149, học tập Tốt",.25],["TN 2026, 3 năm trường không chuyên trong DS 149, học tập Tốt",.15],["TN 2026, học cả chuyên và không chuyên trong DS 149, học tập Tốt",.15]].forEach(([a,n])=>$("c").add(new Option(a+" (+"+String(n).replace(".",",")+")",n)));
+M.forEach((m,i)=>$("m").add(new Option(m[1],i)));$("m").value=25;
+const combos=()=>K[M[+$("m").value][0]].split(" "),subj=c=>["T",...c],Y=["10","11","12"];
+const inp=(k,l,extra="")=>`<input type="number" min="0" max="10" step="0.01" data-k="${k}" aria-label="${l}" value="${v[k]??""}" ${extra}>`;
+const tb=s=>{const a=Y.map(y=>num(v[y+s]));return a.some(n=>n===null||n<0||n>10)?null:(a[0]+a[1]+a[2])/3};
+function listCombos(){$("th").innerHTML=combos().map(c=>`<option value="${c}">${subj(c).map(s=>N[s]).join(", ")}</option>`).join("");const i=+$("m").value;
+$("note").textContent=i==7||i==31?"Ngành này có thêm điều kiện về Toán và tổ hợp theo top 20% và 25% toàn quốc.":i==33?"Cần một trong ba: Toán và Lý thi THPT từ 7,5; phần Toán ĐGNL từ 225; hoặc Toán và Lý học bạ từ 7,5.":"";rows()}
+function rows(){const s=subj($("th").value);
+$("hbt").innerHTML=s.map(k=>`<tr><td>${N[k]}</td>${Y.map(y=>`<td>${inp(y+k,N[k]+" lớp "+y)}</td>`).join("")}<td id="tb${k}">–</td></tr>`).join("");
+$("thpt").innerHTML=s.map(k=>`<label>Thi THPT: ${N[k]}${inp("t"+k,N[k]+" thi THPT")}</label>`).join("")}
+function best(get){let b=null;for(const c of combos()){const a=subj(c).map(get);if(a.some(n=>n===null||n<0||n>10))continue;const t=a[0]+a[1]+a[2];if(!b||t>b.t)b={t,n:subj(c).map(s=>N[s]).join(", ")}}return b}
+function calc(){for(const s of subj($("th").value)){const a=tb(s);$("tb"+s).textContent=a===null?"–":f(a)}
+const auto=best(tb),man=num($("hb").value),h=man===null?auto:man>=0&&man<=30?{t:man,n:"nhập thẳng"}:null;$("hb").placeholder=auto?f(auto.t):"0,00";
+const cc=num($("cc").value),raw=best(s=>num(v["t"+s])),t=best(s=>{const n=num(v["t"+s]);return s=="A"&&cc?Math.max(n??0,cc):n}),x0=num($("x").value),q=quy(x0);
+$("qd").textContent=x0===null?"Trang tự quy đổi theo bảng của trường.":q===null?"Bảng chỉ quy đổi điểm từ 370 đến 1200.":"Quy đổi: "+f(q)+" / 30";
+const e=Math.max(t?t.t:-1,q??-1);
+if(!h||e<0){$("big").textContent="–";$("out").innerHTML="";$("msg").textContent=!h?"Nhập đủ học bạ 3 năm hoặc tổng điểm học bạ.":"Nhập điểm thi THPT hoặc ĐGNL.";$("bar").textContent=$("msg").textContent;return}
+const hl=.8*e+.2*h.t,b=+$("c").value||0,dc=hl<28.5?b:(30-hl)/1.5*b,s=hl+dc,u=+$("kv").value+ +$("dt").value,ut=s<22.5?u:Math.max(0,(30-s)/7.5*u),x=Math.min(30,s+ut),p=Math.round(x/30*10000)/100;
+$("big").textContent=f(p);$("bar").textContent="Điểm xét tuyển: "+f(p)+" / 100";
+const d=num($("dc").value);let m=d===null?"Thang 30: "+f(x):p>=d?`Cao hơn hoặc bằng mức so sánh ${f(p-d)} điểm.`:`Còn thiếu ${f(d-p)} điểm so với mức so sánh.`;
+if(raw&&raw.t<15)m+=" Tổ hợp thi dưới 15: cần Toán, Văn và một môn khác đạt từ 15.";$("msg").textContent=m;
+$("out").innerHTML=[["Học bạ",h.t],["Thi THPT",t?t.t:null],["ĐGNL quy đổi",q],["Điểm học lực",hl],["Điểm cộng",dc],["Điểm ưu tiên",ut],["Tổng (thang 30)",x]].map(([a,n])=>`<dt>${a}</dt><dd>${n===null?"–":f(n)}</dd>`).join("")}
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset.k)v[el.dataset.k]=el.value;if(el.id=="m")listCombos();if(el.id=="th")rows();calc()});
+$("reset").onclick=()=>location.reload();
+const R=document.documentElement;$("theme").onclick=()=>R.dataset.theme=R.dataset.theme=="dark"?"light":"dark";
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches&&!R.dataset.theme)R.dataset.theme="dark";
+listCombos();calc();
+</script></body></html>
